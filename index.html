@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f0f0f0;
+      padding: 50px;
+    }
+
+    .calculator {
+      background: white;
+      border: 2px solid #ccc;
+      width: 300px;
+      margin: 0 auto;
+      padding: 15px;
+    }
+
+    .display {
+      background: #eee;
+      border: 1px solid #999;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: right;
+      height: 60px;
+    }
+
+    .previous-operand {
+      color: #666;
+      font-size: 14px;
+      height: 20px;
+    }
+
+    .current-operand {
+      font-size: 28px;
+      height: 35px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid #999;
+      font-size: 18px;
+      padding: 15px;
+      cursor: pointer;
+      background: #f9f9f9;
+    }
+
+    button:hover {
+      background: #e0e0e0;
+    }
+
+    .number {
+      background: #fff;
+    }
+
+    .operator {
+      background: #ffa500;
+      color: white;
+    }
+
+    .function {
+      background: #ddd;
+    }
+
+    .equals {
+      grid-column: span 2;
+      background: #ffa500;
+      color: white;
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <div class="display">
+    <div class="previous-operand" id="previous-operand"></div>
+    <div class="current-operand" id="current-operand">0</div>
+  </div>
+  <div class="buttons">
+    <button class="function" onclick="clear()">AC</button>
+    <button class="function" onclick="deleteNum()">DEL</button>
+    <button class="function" onclick="percentage()">%</button>
+    <button class="operator" onclick="chooseOperation('÷')">÷</button>
+
+    <button class="number" onclick="appendNumber('7')">7</button>
+    <button class="number" onclick="appendNumber('8')">8</button>
+    <button class="number" onclick="appendNumber('9')">9</button>
+    <button class="operator" onclick="chooseOperation('×')">×</button>
+
+    <button class="number" onclick="appendNumber('4')">4</button>
+    <button class="number" onclick="appendNumber('5')">5</button>
+    <button class="number" onclick="appendNumber('6')">6</button>
+    <button class="operator" onclick="chooseOperation('-')">-</button>
+
+    <button class="number" onclick="appendNumber('1')">1</button>
+    <button class="number" onclick="appendNumber('2')">2</button>
+    <button class="number" onclick="appendNumber('3')">3</button>
+    <button class="operator" onclick="chooseOperation('+')">+</button>
+
+    <button class="number zero" onclick="appendNumber('0')">0</button>
+    <button class="decimal" onclick="appendNumber('.')">.</button>
+    <button class="equals" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  var currentOperand = '0';
+  var previousOperand = '';
+  var operation = null;
+
+  function updateDisplay() {
+    document.getElementById('current-operand').textContent = currentOperand;
+    document.getElementById('previous-operand').textContent = previousOperand;
+  }
+
+  function clear() {
+    currentOperand = '0';
+    previousOperand = '';
+    operation = null;
+    updateDisplay();
+  }
+
+  function deleteNum() {
+    if (currentOperand === '0') return;
+    if (currentOperand.length === 1) {
+      currentOperand = '0';
+    } else {
+      currentOperand = currentOperand.slice(0, -1);
+    }
+    updateDisplay();
+  }
+
+  function appendNumber(num) {
+    if (num === '.' && currentOperand.includes('.')) return;
+    if (currentOperand === '0' && num !== '.') {
+      currentOperand = num;
+    } else {
+      currentOperand += num;
+    }
+    updateDisplay();
+  }
+
+  function chooseOperation(op) {
+    if (currentOperand === '') return;
+    if (previousOperand !== '') {
+      calculate();
+    }
+    operation = op;
+    previousOperand = currentOperand + ' ' + op;
+    currentOperand = '0';
+    updateDisplay();
+  }
+
+  function calculate() {
+    var prev = parseFloat(previousOperand);
+    var current = parseFloat(currentOperand);
+    var result;
+
+    if (operation === '+') {
+      result = prev + current;
+    } else if (operation === '-') {
+      result = prev - current;
+    } else if (operation === '×') {
+      result = prev * current;
+    } else if (operation === '÷') {
+      result = prev / current;
+    }
+
+    currentOperand = result.toString();
+    operation = null;
+    previousOperand = '';
+    updateDisplay();
+  }
+
+  function percentage() {
+    var current = parseFloat(currentOperand);
+    currentOperand = (current / 100).toString();
+    updateDisplay();
+  }
+</script>
+</body>
+</html>
